@@ -1,0 +1,714 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1050</width>
+    <height>720</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>PDF Document Analyzer - Mini-projet 10</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="layout_principal">
+    <item>
+     <widget class="QTabWidget" name="tab_widget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="tab_accueil">
+       <attribute name="title">
+        <string>1. Accueil</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layout_accueil">
+        <item>
+         <widget class="QLabel" name="lbl_titre_accueil">
+          <property name="font">
+           <font>
+            <pointsize>16</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string>PDF Document Analyzer - Tableau de bord</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_description_accueil">
+          <property name="text">
+           <string>Bienvenue dans l'application d'analyse intelligente de documents PDF. Commencez par importer un fichier PDF.</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="grp_doc_actif">
+          <property name="title">
+           <string>Document actif</string>
+          </property>
+          <layout class="QVBoxLayout" name="layout_doc_actif">
+           <item>
+            <widget class="QLabel" name="lbl_doc_actif">
+             <property name="font">
+              <font>
+               <pointsize>11</pointsize>
+               <bold>true</bold>
+              </font>
+             </property>
+             <property name="text">
+              <string>Aucun document analysé pour le moment</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lbl_stat_rapide_pages">
+             <property name="text">
+              <string>Nombre de pages : -</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lbl_stat_rapide_mots">
+             <property name="text">
+              <string>Nombre total de mots : -</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lbl_stat_rapide_caracteres">
+             <property name="text">
+              <string>Nombre total de caractères : -</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lbl_stat_rapide_langue">
+             <property name="text">
+              <string>Langue détectée : -</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="layout_boutons_accueil">
+          <item>
+           <widget class="QPushButton" name="btn_accueil_importer">
+            <property name="minimumHeight">
+             <number>40</number>
+            </property>
+            <property name="text">
+             <string>Importer un fichier PDF</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_accueil_voir_stats">
+            <property name="minimumHeight">
+             <number>40</number>
+            </property>
+            <property name="text">
+             <string>Voir les statistiques</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <spacer name="spacer_accueil">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_documents">
+       <attribute name="title">
+        <string>2. Documents PDF</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layout_documents">
+        <item>
+         <layout class="QHBoxLayout" name="layout_actions_docs">
+          <item>
+           <widget class="QPushButton" name="btn_importer_pdf">
+            <property name="text">
+             <string>Importer un ou plusieurs PDF</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_analyser_doc">
+            <property name="text">
+             <string>Analyser le document sélectionné</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_supprimer_doc">
+            <property name="text">
+             <string>Supprimer de la liste</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="table_documents">
+          <column>
+           <property name="text">
+            <string>Nom du fichier</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Taille</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Pages</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Date d'importation</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Type</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Chemin</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_statut_import">
+          <property name="text">
+           <string>Aucun document importé.</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_extraction">
+       <attribute name="title">
+        <string>3. Extraction du texte</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layout_extraction">
+        <item>
+         <layout class="QHBoxLayout" name="layout_nav_pages">
+          <item>
+           <widget class="QPushButton" name="btn_page_prec">
+            <property name="text">
+             <string>Page précédente</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_page_num">
+            <property name="text">
+             <string>Page :</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QSpinBox" name="spin_page">
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>1</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_total_pages">
+            <property name="text">
+             <string>/ 0</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_page_suiv">
+            <property name="text">
+             <string>Page suivante</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="spacer_extraction">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_exporter_txt">
+            <property name="text">
+             <string>Exporter tout le texte (.txt)</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_info_page">
+          <property name="text">
+           <string>Sélectionnez et analysez un document PDF pour afficher son texte.</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTextEdit" name="txt_contenu_page">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_recherche">
+       <attribute name="title">
+        <string>4. Recherche</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layout_recherche">
+        <item>
+         <layout class="QHBoxLayout" name="layout_barre_recherche">
+          <item>
+           <widget class="QLineEdit" name="edit_recherche">
+            <property name="placeholderText">
+             <string>Entrez un mot ou une expression à rechercher...</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="chk_insensible_casse">
+            <property name="text">
+             <string>Ignorer majuscules / minuscules</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_rechercher">
+            <property name="text">
+             <string>Rechercher</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_resultat_recherche">
+          <property name="text">
+           <string>Aucune recherche effectuée.</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTextEdit" name="txt_resultat_recherche">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_statistiques">
+       <attribute name="title">
+        <string>5. Statistiques</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layout_statistiques">
+        <item>
+         <layout class="QHBoxLayout" name="layout_tableaux_stats">
+          <item>
+           <widget class="QTableWidget" name="table_stats_generales">
+            <column>
+             <property name="text">
+              <string>Indicateur</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Valeur</string>
+             </property>
+            </column>
+           </widget>
+          </item>
+          <item>
+           <widget class="QTableWidget" name="table_mots_frequents">
+            <column>
+             <property name="text">
+              <string>Mot</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Occurrences</string>
+             </property>
+            </column>
+           </widget>
+          </item>
+          <item>
+           <widget class="QTableWidget" name="table_mots_par_page">
+            <column>
+             <property name="text">
+              <string>Page</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Nombre de mots</string>
+             </property>
+            </column>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="layout_controls_graphique">
+          <item>
+           <widget class="QLabel" name="lbl_choix_graphique">
+            <property name="text">
+             <string>Type de graphique :</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="combo_type_graphique">
+            <item>
+             <property name="text">
+              <string>Répartition des mots par page</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Top 10 des mots les plus fréquents</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_afficher_graphique">
+            <property name="text">
+             <string>Actualiser le graphique</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="spacer_graphique">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QWidget" name="widget_graphique" native="true">
+          <property name="minimumHeight">
+           <number>260</number>
+          </property>
+          <layout class="QVBoxLayout" name="layout_graphique"/>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_linguistique">
+       <attribute name="title">
+        <string>6. Analyse linguistique</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layout_linguistique">
+        <item>
+         <layout class="QHBoxLayout" name="layout_haut_linguistique">
+          <item>
+           <widget class="QPushButton" name="btn_lancer_linguistique">
+            <property name="text">
+             <string>Lancer l'analyse linguistique</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_langue_detectee">
+            <property name="font">
+             <font>
+              <bold>true</bold>
+             </font>
+            </property>
+            <property name="text">
+             <string>Langue détectée : -</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="spacer_linguistique">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="layout_corps_linguistique">
+          <item>
+           <widget class="QTableWidget" name="table_mots_cles">
+            <column>
+             <property name="text">
+              <string>Mot-clé (sans stop words)</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Fréquence</string>
+             </property>
+            </column>
+           </widget>
+          </item>
+          <item>
+           <widget class="QTextEdit" name="txt_phrases_cles">
+            <property name="readOnly">
+             <bool>true</bool>
+            </property>
+            <property name="placeholderText">
+             <string>Les phrases les plus représentatives du document apparaîtront ici...</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_resume">
+       <attribute name="title">
+        <string>7. Résumé automatique</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layout_resume">
+        <item>
+         <layout class="QHBoxLayout" name="layout_haut_resume">
+          <item>
+           <widget class="QLabel" name="lbl_nb_phrases">
+            <property name="text">
+             <string>Nombre de phrases dans le résumé :</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QSpinBox" name="spin_nb_phrases">
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>20</number>
+            </property>
+            <property name="value">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_generer_resume">
+            <property name="text">
+             <string>Générer le résumé automatique</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="spacer_resume">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTextEdit" name="txt_resume">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+          <property name="placeholderText">
+           <string>Le résumé généré apparaîtra ici...</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_rapports">
+       <attribute name="title">
+        <string>8. Rapports et historique</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layout_rapports">
+        <item>
+         <layout class="QHBoxLayout" name="layout_boutons_rapports">
+          <item>
+           <widget class="QPushButton" name="btn_generer_rapport">
+            <property name="text">
+             <string>Aperçu du rapport</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_exporter_excel">
+            <property name="text">
+             <string>Exporter en Excel (.xlsx)</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_exporter_pdf">
+            <property name="text">
+             <string>Exporter en PDF (.pdf)</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTextEdit" name="txt_apercu_rapport">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+          <property name="placeholderText">
+           <string>Aperçu du rapport récapitulatif...</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_titre_historique">
+          <property name="font">
+           <font>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string>Historique des analyses enregistrées :</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="table_historique">
+          <column>
+           <property name="text">
+            <string>Date</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Document</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Pages</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Mots</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Langue</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="layout_boutons_historique">
+          <item>
+           <widget class="QPushButton" name="btn_supprimer_historique">
+            <property name="text">
+             <string>Supprimer l'entrée sélectionnée</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_vider_historique">
+            <property name="text">
+             <string>Vider tout l'historique</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="layout_barre_etat">
+      <item>
+       <widget class="QLabel" name="lbl_statut_global">
+        <property name="text">
+         <string>Prêt. Importez un document PDF pour commencer.</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QProgressBar" name="progress_bar">
+        <property name="maximumWidth">
+         <number>220</number>
+        </property>
+        <property name="value">
+         <number>0</number>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar"/>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

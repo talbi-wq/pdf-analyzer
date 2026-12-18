@@ -1,0 +1,8 @@
+PySide6
+PyMuPDF
+pandas
+openpyxl
+numpy
+matplotlib
+nltk
+reportlab
